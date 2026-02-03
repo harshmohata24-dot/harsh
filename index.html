@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Jayshu ❤️</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+      position: relative;
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 420px;
+      min-height: 420px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: #ddd;
+      position: absolute;
+      left: 240px;
+      top: 260px;
+    }
+
+    #message {
+      display: none;
+      color: #ff4d6d;
+      font-size: 22px;
+      margin-top: 15px;
+    }
+
+    #gif {
+      display: none;
+      margin: 15px auto 0;
+      width: 220px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Hey Jayshu 💕<br>Will you be my Valentine?</h1>
+
+    <button id="yes" onclick="sayYes()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 😜</button>
+
+    <div id="message">
+      YAYYYYY!!! 😍  
+      <br>Apna bana liya tumne 💖  
+      <br><br>
+      Forever yours,  
+      <br><b>Harsh ❤️</b>
+    </div>
+
+    <img id="gif"
+      src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif">
+
+    <!-- Background Music -->
+    <audio id="music" src="apna-bana-le.mp3"></audio>
+  </div>
+
+  <script>
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const container = document.querySelector(".container");
+
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+    }
+
+    function sayYes() {
+      document.getElementById("message").style.display = "block";
+      document.getElementById("gif").style.display = "block";
+      document.getElementById("yes").style.display = "none";
+      document.getElementById("no").style.display = "none";
+
+      const music = document.getElementById("music");
+      music.play();
+    }
+  </script>
+
+</body>
+</html>
